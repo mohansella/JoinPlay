@@ -5,7 +5,7 @@ compatibility_date = "2026-12-14"
 directory = "./dist"
 
 [env.preview]
-name = "joinplay-preview"
+name = "preview-joinplay"
 
 [env.preview.assets]
 directory = "./dist"
