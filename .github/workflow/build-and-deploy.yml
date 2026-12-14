@@ -1,0 +1,242 @@
+name: Build and Deploy
+
+on:
+  push:
+    branches: [ master ]
+
+permissions:
+  contents: write
+
+jobs:
+  version-check:
+    runs-on: ubuntu-latest
+    outputs:
+      is_bump: ${{ steps.check.outputs.changed }}
+      version: ${{ steps.check.outputs.version }}
+      app_env: ${{ steps.check.outputs.app_env }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          lfs: true
+      - id: check
+        run: |
+          NEW_VER=$(grep 'version:' pubspec.yaml | cut -d' ' -f2 | xargs)
+          OLD_VER=$(git show HEAD~1:pubspec.yaml | grep 'version:' | cut -d' ' -f2 | xargs || echo "0.0.0")
+          if [ "$NEW_VER" != "$OLD_VER" ]; then
+            echo "changed=true" >> $GITHUB_OUTPUT
+            echo "version=$NEW_VER" >> $GITHUB_OUTPUT
+            echo "app_env=production" >> $GITHUB_OUTPUT
+          else
+            echo "changed=false" >> $GITHUB_OUTPUT
+            echo "app_env=preview" >> $GITHUB_OUTPUT
+          fi
+          echo "new version: $NEW_VER old version: $OLD_VER"
+
+  flutter-web:
+    runs-on: ubuntu-latest
+    needs: version-check
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - if: needs.version-check.outputs.is_bump == 'true'
+        run: echo "${{ secrets.FIREBASE_OPTIONS_DART_FILE }}" | base64 --decode > lib/firebase_options.dart
+      - run: flutter pub get
+      - run: flutter build web --release --base-href=/app/ --source-maps --dart-define=APP_ENV=${{ needs.version-check.outputs.app_env }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flutter-web
+          path: build/web
+
+  flutter-android:
+    runs-on: ubuntu-latest
+    needs: version-check
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: echo "${{ secrets.FIREBASE_JSON_FILE }}" | base64 --decode > firebase.json
+      - run: echo "${{ secrets.FIREBASE_OPTIONS_DART_FILE }}" | base64 --decode > lib/firebase_options.dart
+      - run: echo "${{ secrets.ANDROID_SIGN_PROPERTIES_FILE }}" | base64 --decode > android/app/key.properties
+      - run: echo "${{ secrets.ANDROID_SIGN_JKS_FILE }}" | base64 --decode > android/app/upload-keystore.jks
+      - run: flutter pub get
+      - if: needs.version-check.outputs.is_bump == 'true'
+        run: flutter build appbundle --release --dart-define=APP_ENV=${{ needs.version-check.outputs.app_env }}
+      - run: flutter build apk --release --dart-define=APP_ENV=${{ needs.version-check.outputs.app_env }}
+      - if: needs.version-check.outputs.is_bump == 'true'
+        run: mv build/app/outputs/bundle/release/app-release.aab android-v${{ needs.version-check.outputs.version }}.aab
+      - run: mv build/app/outputs/flutter-apk/app-release.apk android-v${{ needs.version-check.outputs.version }}.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-builds
+          path: |
+            android-*.aab
+            android-*.apk
+
+  flutter-ios:
+    runs-on: macos-latest
+    needs: version-check
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Install FlutterFire CLI
+        run: |
+          dart pub global activate flutterfire_cli
+          echo "$HOME/.pub-cache/bin" >> $GITHUB_PATH
+      - run: echo "${{ secrets.FIREBASE_JSON_FILE }}" | base64 --decode > firebase.json
+      - run: echo "${{ secrets.FIREBASE_OPTIONS_DART_FILE }}" | base64 --decode > lib/firebase_options.dart
+      - run: echo "${{ secrets.GOOGLESERVICE_INFO_PLIST_FILE }}" | base64 --decode > ios/Runner/GoogleService-Info.plist
+      - run: flutter pub get
+      - run: flutter build ipa --release --no-codesign --dart-define=APP_ENV=${{ needs.version-check.outputs.app_env }}
+      - name: Package iOS IPA
+        run: |
+          # Create IPA from xcarchive (unsigned)
+          cd build/ios/archive/
+          mkdir Payload
+          cp -r Runner.xcarchive/Products/Applications/Runner.app Payload/
+          cp -r Runner.xcarchive/SwiftSupport ./ 2>/dev/null || true
+          zip -r "ios-v${{ needs.version-check.outputs.version }}.ipa" Payload SwiftSupport
+          mv ios-v${{ needs.version-check.outputs.version }}.ipa "$GITHUB_WORKSPACE/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-ipa
+          path: ios-*.ipa
+
+  flutter-windows:
+    runs-on: windows-latest
+    needs: version-check
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: echo "${{ secrets.FIREBASE_OPTIONS_DART_FILE }}" | base64 --decode > lib/firebase_options.dart
+        shell: bash
+      - run: flutter pub get
+      - run: flutter build windows --release --dart-define=APP_ENV=${{ needs.version-check.outputs.app_env }}
+      - name: Package Windows
+        shell: pwsh
+        run: |
+          Compress-Archive -Path "build/windows/x64/runner/Release/*" -DestinationPath "$env:GITHUB_WORKSPACE/windows-v${{ needs.version-check.outputs.version }}.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-bin
+          path: windows-*.zip
+          compression-level: 0
+
+  flutter-macos:
+    runs-on: macos-latest
+    needs: version-check
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Install FlutterFire CLI
+        run: |
+          dart pub global activate flutterfire_cli
+          echo "$HOME/.pub-cache/bin" >> $GITHUB_PATH
+      - run: echo "${{ secrets.FIREBASE_JSON_FILE }}" | base64 --decode > firebase.json
+      - run: echo "${{ secrets.FIREBASE_OPTIONS_DART_FILE }}" | base64 --decode > lib/firebase_options.dart
+      - run: echo "${{ secrets.GOOGLESERVICE_INFO_PLIST_FILE }}" | base64 --decode > macos/Runner/GoogleService-Info.plist
+      - run: flutter pub get
+      - run: flutter build macos --release --dart-define=APP_ENV=${{ needs.version-check.outputs.app_env }}
+      - name: Package macOS
+        shell: bash
+        run: |
+          APP_PATH="build/macos/Build/Products/Release/BingeTube.app"
+          cd $(dirname "$APP_PATH")
+          zip -r "$GITHUB_WORKSPACE/macos-v${{ needs.version-check.outputs.version }}.zip" "BingeTube.app"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-bin
+          path: macos-*.zip
+          compression-level: 9
+
+  flutter-linux:
+    runs-on: ubuntu-latest
+    needs: version-check
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-3-dev libblkid-dev liblzma-dev libsecret-1-dev pkg-config
+      - run: echo "${{ secrets.FIREBASE_OPTIONS_DART_FILE }}" | base64 --decode > lib/firebase_options.dart
+      - run: flutter pub get
+      - run: flutter build linux --release --dart-define=APP_ENV=${{ needs.version-check.outputs.app_env }}
+      - name: Package Linux
+        shell: bash
+        run: |
+          cd build/linux/x64/release/bundle
+          zip -r "$GITHUB_WORKSPACE/linux-v${{ needs.version-check.outputs.version }}.zip" .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-bin
+          path: linux-*.zip
+          compression-level: 0
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: [version-check, flutter-web]
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: flutter-web, path: dist/ }
+      - run: cp dist/app/index.html dist/spa.html
+      - uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=join_play --branch=${{ needs.version-check.outputs.is_bump == 'true' && 'master' || 'preview' }}
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+
+  release:
+    runs-on: ubuntu-latest
+    needs: [version-check, flutter-android, flutter-ios, flutter-windows, flutter-macos, flutter-linux]
+    if: needs.version-check.outputs.is_bump == 'true'
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: artifacts }
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ needs.version-check.outputs.version }}
+          name: Release v${{ needs.version-check.outputs.version }}
+          files: |
+            artifacts/**/*.zip
+            artifacts/**/*.apk
+            artifacts/**/*.aab
+            artifacts/**/*.ipa
+          generate_release_notes: true
