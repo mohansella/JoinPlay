@@ -21,6 +21,6 @@ class PongWorld extends World {
 }
 
 class PongBall extends CircleComponent {
-  PongBall(): super(radius: 20, anchor: .center, paint: Paint()..color = Colors.green);
+  PongBall(): super(radius: 20, anchor: .center, paint: Paint()..color = Colors.blue);
 }
 
