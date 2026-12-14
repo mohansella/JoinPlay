@@ -169,9 +169,9 @@ jobs:
       - name: Package macOS
         shell: bash
         run: |
-          APP_PATH="build/macos/Build/Products/Release/BingeTube.app"
+          APP_PATH="build/macos/Build/Products/Release/JoinPlay.app"
           cd $(dirname "$APP_PATH")
-          zip -r "$GITHUB_WORKSPACE/macos-v${{ needs.version-check.outputs.version }}.zip" "BingeTube.app"
+          zip -r "$GITHUB_WORKSPACE/macos-v${{ needs.version-check.outputs.version }}.zip" "JoinPlay.app"
       - uses: actions/upload-artifact@v4
         with:
           name: macos-bin
@@ -219,8 +219,8 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=joinplay --branch=${{ needs.version-check.outputs.is_bump == 'true' && 'master' || 'preview' }}
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          command: deploy
 
   release:
     runs-on: ubuntu-latest
