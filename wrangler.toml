@@ -1,0 +1,11 @@
+name = "joinplay"
+compatibility_date = "2026-12-14"
+
+[assets]
+directory = "./dist"
+
+[env.preview]
+name = "joinplay-preview"
+
+[env.preview.assets]
+directory = "./dist"

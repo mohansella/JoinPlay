@@ -47,7 +47,7 @@ jobs:
       - if: needs.version-check.outputs.is_bump == 'true'
         run: echo "${{ secrets.FIREBASE_OPTIONS_DART_FILE }}" | base64 --decode > lib/firebase_options.dart
       - run: flutter pub get
-      - run: flutter build web --release --base-href=/app/ --source-maps --dart-define=APP_ENV=${{ needs.version-check.outputs.app_env }}
+      - run: flutter build web --release --source-maps --dart-define=APP_ENV=${{ needs.version-check.outputs.app_env }}
       - uses: actions/upload-artifact@v4
         with:
           name: flutter-web
@@ -220,7 +220,9 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-          command: deploy
+        command: >-
+          deploy
+          ${{ needs.version-check.outputs.is_bump == 'true' && '' || '--env preview' }}
 
   release:
     runs-on: ubuntu-latest
