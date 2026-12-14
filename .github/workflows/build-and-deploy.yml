@@ -220,7 +220,7 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-        command: deploy ${{ needs.version-check.outputs.is_bump == 'true' && '' || '--env preview' }}
+          command: deploy ${{ needs.version-check.outputs.is_bump == 'true' && '' || '--env preview' }}
 
   release:
     runs-on: ubuntu-latest
