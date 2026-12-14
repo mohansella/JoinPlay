@@ -221,7 +221,7 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-          command: deploy ${{ needs.version-check.outputs.is_bump == 'false' && '' || '--env preview' }} --config wrangler.toml
+          command: deploy
 
   release:
     runs-on: ubuntu-latest
