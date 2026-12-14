@@ -1,17 +1,20 @@
-# join_play
+# Joinplay
 
-A new Flutter project.
+A lightweight multiplayer gaming platform that turns your phone into a controller.
 
-## Getting Started
+Play casual multiplayer games on a TV or browser while using smartphones as wireless controllers — no app installation required.
 
-This project is a starting point for a Flutter application.
+## Features
+- QR code based device pairing
+- Mobile devices as game controllers
+- Real-time multiplayer gameplay
+- Browser-based gaming experience
+- Built for fast, simple couch multiplayer
 
-A few resources to get you started if this is your first Flutter project:
+## Tech Stack
+- Flutter Web
+- Cloudflare Workers
+- WebSockets (planned)
+- Server-authoritative multiplayer architecture (planned)
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Joinplay is an open-source project exploring easy multiplayer experiences across devices.
