@@ -219,7 +219,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=join_play --branch=${{ needs.version-check.outputs.is_bump == 'true' && 'master' || 'preview' }}
+          command: pages deploy dist --project-name=joinplay --branch=${{ needs.version-check.outputs.is_bump == 'true' && 'master' || 'preview' }}
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
 
   release:
