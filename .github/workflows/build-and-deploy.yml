@@ -58,7 +58,7 @@ jobs:
 
   flutter-android:
     runs-on: ubuntu-latest
-    needs: version-check
+    needs: [version-check, flutter-web]
     defaults:
       run:
         working-directory: apps/flutter
@@ -95,7 +95,7 @@ jobs:
 
   flutter-ios:
     runs-on: macos-latest
-    needs: version-check
+    needs: [version-check, flutter-web]
     defaults:
       run:
         working-directory: apps/flutter
@@ -132,7 +132,7 @@ jobs:
 
   flutter-windows:
     runs-on: windows-latest
-    needs: version-check
+    needs: [version-check, flutter-web]
     defaults:
       run:
         working-directory: apps/flutter
@@ -160,7 +160,7 @@ jobs:
 
   flutter-macos:
     runs-on: macos-latest
-    needs: version-check
+    needs: [version-check, flutter-web]
     defaults:
       run:
         working-directory: apps/flutter
@@ -195,7 +195,7 @@ jobs:
 
   flutter-linux:
     runs-on: ubuntu-latest
-    needs: version-check
+    needs: [version-check, flutter-web]
     defaults:
       run:
         working-directory: apps/flutter
@@ -233,17 +233,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: { name: flutter-web, path: dist/ }
+        with: { name: flutter-web, path: apps/flutter/build/web/ }
       - uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-          command: ${{ needs.version-check.outputs.is_bump == 'true' && 'deploy' || 'preview' }}
+          command: ${{ needs.version-check.outputs.is_bump == 'true' && 'deploy' || 'preview' }} --config apps/worker/wrangler.jsonc
 
   release:
     runs-on: ubuntu-latest
-    needs: [version-check, flutter-android, flutter-ios, flutter-windows, flutter-macos, flutter-linux]
+    needs: [version-check, flutter-web, flutter-android, flutter-ios, flutter-windows, flutter-macos, flutter-linux]
     if: needs.version-check.outputs.is_bump == 'true'
     steps:
       - uses: actions/download-artifact@v4
