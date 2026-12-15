@@ -239,7 +239,7 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-          command: ${{ needs.version-check.outputs.is_bump == 'true' && 'deploy' || 'preview' }} --config apps/flutter/wrangler.toml
+          command: ${{ needs.version-check.outputs.is_bump == 'true' && 'deploy' || 'preview' }}
 
   release:
     runs-on: ubuntu-latest
