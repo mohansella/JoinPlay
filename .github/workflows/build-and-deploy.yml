@@ -54,7 +54,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: flutter-web
-          path: build/web
+          path: apps/flutter/build/web
 
   flutter-android:
     runs-on: ubuntu-latest
@@ -186,7 +186,7 @@ jobs:
         run: |
           APP_PATH="build/macos/Build/Products/Release/JoinPlay.app"
           cd $(dirname "$APP_PATH")
-          zip -r "$GITHUB_WORKSPACE/macos-v${{ needs.version-check.outputs.version }}.zip" "JoinPlay.app"
+          zip -r "$GITHUB_WORKSPACE/macos-v${{ needs.version-check.outputs.version }}.zip" "join_play.app"
       - uses: actions/upload-artifact@v4
         with:
           name: macos-bin
