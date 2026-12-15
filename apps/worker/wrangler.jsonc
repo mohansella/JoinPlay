@@ -15,6 +15,12 @@
     "API_HOST": "localhost",
     "API_PORT": "8080"
   },
+  "previews": {
+    "vars": {
+      "API_HOST": "localhost",
+      "API_PORT": "8080"
+    }
+  },
 	"observability": {
 		"enabled": true
 	},
