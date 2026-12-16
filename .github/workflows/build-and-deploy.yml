@@ -241,6 +241,26 @@ jobs:
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
           command: ${{ needs.version-check.outputs.is_bump == 'true' && 'deploy' || 'preview' }} --config apps/worker/wrangler.jsonc
 
+  deploy-server:
+    runs-on: ubuntu-latest
+    needs: [version-check]
+  steps:
+    - run: sudo apt-get update
+    - run: sudo apt-get install -y sshpass
+    - env:
+        SERVER_IP: ${{ secrets.SERVER_IP }}
+        SSHPASS: ${{ secrets.SERVER_PASS }}
+      run: |
+          sshpass -e ssh \
+            -o StrictHostKeyChecking=no \
+            -o UserKnownHostsFile=/dev/null \
+            -o PreferredAuthentications=password \
+            -o PubkeyAuthentication=no \
+            root@"$SERVER_IP" \
+            'cd /root/source/mohansella/JoinPlay &&
+             git pull &&
+             systemctl restart joinplay'
+
   release:
     runs-on: ubuntu-latest
     needs: [version-check, flutter-web, flutter-android, flutter-ios, flutter-windows, flutter-macos, flutter-linux]
