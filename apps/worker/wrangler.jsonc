@@ -11,6 +11,7 @@
 		"directory": "../flutter/build/web",
 		"binding": "ASSETS"
 	},
+	"previews": {},
 	/**
 	"vars": {
     "API_HOST": "localhost",
