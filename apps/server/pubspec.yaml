@@ -10,7 +10,8 @@ resolution: workspace
 # Add regular dependencies here.
 dependencies:
   path: ^1.9.0
-  joinplay_common: 0.0.1
+  joinplay_common:
+    path: ../../packages/common
 
 dev_dependencies:
   lints: ^6.0.0
