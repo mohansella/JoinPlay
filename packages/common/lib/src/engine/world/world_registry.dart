@@ -9,11 +9,18 @@ class WorldRegistry {
 
   final _worlds = <String, World>{};
 
-  void register(String key, World value) {
-    _worlds[key] = value;
+  World? get(String id) {
+    return _worlds[id];
   }
 
-  void unregister(String key) {
-    _worlds.remove(key);
+  void register(String id, World value) {
+    if (_worlds.containsKey(id)) {
+      throw AssertionError('world:$id already present');
+    }
+    _worlds[id] = value;
+  }
+
+  void unregister(String id) {
+    _worlds.remove(id);
   }
 }
