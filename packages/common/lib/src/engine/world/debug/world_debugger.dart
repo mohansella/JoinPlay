@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:forge2d/forge2d.dart';
+import 'package:joinplay_common/src/engine/world/debug/demo_world.dart';
 import 'package:joinplay_common/src/engine/world/world_registry.dart';
 
 class WorldDebugger {
