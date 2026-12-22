@@ -2,8 +2,8 @@ import 'dart:collection';
 
 import 'package:forge2d/forge2d.dart';
 
-class WorldRegistry {
-  static final instance = WorldRegistry();
+class WorldDebugRegistry {
+  static final instance = WorldDebugRegistry();
 
   Map<String, World> get worlds => UnmodifiableMapView(_worlds);
 

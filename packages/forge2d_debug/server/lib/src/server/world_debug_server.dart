@@ -2,7 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:forge2d/forge2d.dart';
-import 'package:forge2d_debug_core/forge2d_debug_core.dart';
+import 'package:forge2d_debug_server/src/world/demo/demo_world.dart';
+import 'package:forge2d_debug_server/src/world/world_debug_registry.dart';
 
 class WorldDebugServer {
   static bool _initialized = false;
@@ -54,7 +55,7 @@ class WorldDebugServer {
     if (worldId == DemoWorld.worldId) {
       DemoWorld.createDemoWorld();
     }
-    final world = WorldRegistry.instance.get(worldId);
+    final world = WorldDebugRegistry.instance.get(worldId);
     if (world == null) {
       response.statusCode = HttpStatus.notFound;
       return;
@@ -70,7 +71,7 @@ class WorldDebugServer {
     request.response
       ..statusCode = HttpStatus.ok
       ..headers.contentType = .json
-      ..write(jsonEncode(WorldRegistry.instance.worlds.keys.toList()));
+      ..write(jsonEncode(WorldDebugRegistry.instance.worlds.keys.toList()));
   }
 
   static String _encode(Shape shape) {
