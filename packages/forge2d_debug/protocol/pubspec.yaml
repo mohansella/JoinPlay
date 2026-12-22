@@ -1,4 +1,4 @@
-name: forge2d_debug_client
+name: forge2d_debug_protocol
 description: A starting point for Dart libraries or applications.
 version: 0.0.1
 publish_to: none
