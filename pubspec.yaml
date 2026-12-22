@@ -8,4 +8,3 @@ workspace:
   - packages/forge2d_debug/core
   - packages/forge2d_debug/server
   - packages/forge2d_debug/client
-  - packages/common

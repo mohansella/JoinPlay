@@ -1,8 +1,3 @@
-/// Support for doing something awesome.
-///
-/// More dartdocs go here.
 library;
 
-export 'src/forge2d_debug_server_base.dart';
-
-// TODO: Export any libraries intended for clients of this package.
+export 'package:forge2d_debug_server/src/world_debug_server.dart';

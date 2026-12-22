@@ -8,6 +8,7 @@ environment:
 resolution: workspace
 
 dependencies:
+  forge2d: ^0.15.3
 
 dev_dependencies:
   lints: ^6.0.0

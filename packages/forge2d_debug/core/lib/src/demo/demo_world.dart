@@ -1,5 +1,5 @@
 import 'package:forge2d/forge2d.dart';
-import 'package:joinplay_common/src/engine/world/world_registry.dart';
+import 'package:forge2d_debug_core/src/registry/world_registry.dart';
 
 class DemoWorld {
   static String worldId = 'demo';

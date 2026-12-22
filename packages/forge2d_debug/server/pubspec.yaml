@@ -8,6 +8,8 @@ environment:
 resolution: workspace
 
 dependencies:
+  forge2d_debug_core:
+    path: ../core
 
 dev_dependencies:
   lints: ^6.0.0

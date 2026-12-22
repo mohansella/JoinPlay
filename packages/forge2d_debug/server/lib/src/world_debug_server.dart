@@ -2,10 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:forge2d/forge2d.dart';
-import 'package:joinplay_common/src/engine/world/debug/demo_world.dart';
-import 'package:joinplay_common/src/engine/world/world_registry.dart';
+import 'package:forge2d_debug_core/forge2d_debug_core.dart';
 
-class WorldDebugger {
+class WorldDebugServer {
   static bool _initialized = false;
   static void serve() {
     if (!_initialized) {
