@@ -295,7 +295,7 @@ as List<DebugBody>,
 /// @nodoc
 mixin _$DebugBody {
 
- List<DebugGeometry> get geometries;
+@Vector2Converter() Vector2 get position; double get angle;@Vector2Converter() Vector2 get linearyVelocity;@Vector2Converter() double get angularVelocity; List<DebugGeometry> get geometries;
 /// Create a copy of DebugBody
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -309,20 +309,20 @@ $DebugBodyCopyWith<DebugBody> get copyWith => _$DebugBodyCopyWithImpl<DebugBody>
 @override
 bool operator ==(Object other) {
   final _this = this as DebugBody;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DebugBody&&const DeepCollectionEquality().equals(other.geometries, _this.geometries));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DebugBody&&(identical(other.position, _this.position) || other.position == _this.position)&&(identical(other.angle, _this.angle) || other.angle == _this.angle)&&(identical(other.linearyVelocity, _this.linearyVelocity) || other.linearyVelocity == _this.linearyVelocity)&&(identical(other.angularVelocity, _this.angularVelocity) || other.angularVelocity == _this.angularVelocity)&&const DeepCollectionEquality().equals(other.geometries, _this.geometries));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as DebugBody;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.geometries));
+  return Object.hash(runtimeType,_this.position,_this.angle,_this.linearyVelocity,_this.angularVelocity,const DeepCollectionEquality().hash(_this.geometries));
 }
 
 @override
 String toString() {
   final _this = this as DebugBody;
-  return 'DebugBody(geometries: ${_this.geometries})';
+  return 'DebugBody(position: ${_this.position}, angle: ${_this.angle}, linearyVelocity: ${_this.linearyVelocity}, angularVelocity: ${_this.angularVelocity}, geometries: ${_this.geometries})';
 }
 
 
@@ -333,7 +333,7 @@ abstract mixin class $DebugBodyCopyWith<$Res>  {
   factory $DebugBodyCopyWith(DebugBody value, $Res Function(DebugBody) _then) = _$DebugBodyCopyWithImpl;
 @useResult
 $Res call({
- List<DebugGeometry> geometries
+@Vector2Converter() Vector2 position, double angle,@Vector2Converter() Vector2 linearyVelocity,@Vector2Converter() double angularVelocity, List<DebugGeometry> geometries
 });
 
 
@@ -350,9 +350,13 @@ class _$DebugBodyCopyWithImpl<$Res>
 
 /// Create a copy of DebugBody
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? geometries = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? position = null,Object? angle = null,Object? linearyVelocity = null,Object? angularVelocity = null,Object? geometries = null,}) {
   return _then(DebugBody(
-geometries: null == geometries ? _self.geometries : geometries // ignore: cast_nullable_to_non_nullable
+position: null == position ? _self.position : position // ignore: cast_nullable_to_non_nullable
+as Vector2,angle: null == angle ? _self.angle : angle // ignore: cast_nullable_to_non_nullable
+as double,linearyVelocity: null == linearyVelocity ? _self.linearyVelocity : linearyVelocity // ignore: cast_nullable_to_non_nullable
+as Vector2,angularVelocity: null == angularVelocity ? _self.angularVelocity : angularVelocity // ignore: cast_nullable_to_non_nullable
+as double,geometries: null == geometries ? _self.geometries : geometries // ignore: cast_nullable_to_non_nullable
 as List<DebugGeometry>,
   ));
 }
@@ -438,10 +442,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<DebugGeometry> geometries)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@Vector2Converter()  Vector2 position,  double angle, @Vector2Converter()  Vector2 linearyVelocity, @Vector2Converter()  double angularVelocity,  List<DebugGeometry> geometries)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _DebugBody() when $default != null:
-return $default(_that.geometries);case _:
+return $default(_that.position,_that.angle,_that.linearyVelocity,_that.angularVelocity,_that.geometries);case _:
   return orElse();
 
 }
@@ -459,10 +463,10 @@ return $default(_that.geometries);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<DebugGeometry> geometries)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@Vector2Converter()  Vector2 position,  double angle, @Vector2Converter()  Vector2 linearyVelocity, @Vector2Converter()  double angularVelocity,  List<DebugGeometry> geometries)  $default,) {final _that = this;
 switch (_that) {
 case _DebugBody():
-return $default(_that.geometries);case _:
+return $default(_that.position,_that.angle,_that.linearyVelocity,_that.angularVelocity,_that.geometries);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -479,10 +483,10 @@ return $default(_that.geometries);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<DebugGeometry> geometries)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@Vector2Converter()  Vector2 position,  double angle, @Vector2Converter()  Vector2 linearyVelocity, @Vector2Converter()  double angularVelocity,  List<DebugGeometry> geometries)?  $default,) {final _that = this;
 switch (_that) {
 case _DebugBody() when $default != null:
-return $default(_that.geometries);case _:
+return $default(_that.position,_that.angle,_that.linearyVelocity,_that.angularVelocity,_that.geometries);case _:
   return null;
 
 }
@@ -494,9 +498,13 @@ return $default(_that.geometries);case _:
 @JsonSerializable()
 
 class _DebugBody implements DebugBody {
-  const _DebugBody({required  List<DebugGeometry> geometries}): _geometries = geometries;
+  const _DebugBody({@Vector2Converter() required this.position, required this.angle, @Vector2Converter() required this.linearyVelocity, @Vector2Converter() required this.angularVelocity, required  List<DebugGeometry> geometries}): _geometries = geometries;
   factory _DebugBody.fromJson(Map<String, dynamic> json) => _$DebugBodyFromJson(json);
 
+@override@Vector2Converter() final  Vector2 position;
+@override final  double angle;
+@override@Vector2Converter() final  Vector2 linearyVelocity;
+@override@Vector2Converter() final  double angularVelocity;
  final  List<DebugGeometry> _geometries;
 @override List<DebugGeometry> get geometries {
   if (_geometries is EqualUnmodifiableListView) return _geometries;
@@ -518,18 +526,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DebugBody&&const DeepCollectionEquality().equals(other.geometries, _geometries));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DebugBody&&(identical(other.position, position) || other.position == position)&&(identical(other.angle, angle) || other.angle == angle)&&(identical(other.linearyVelocity, linearyVelocity) || other.linearyVelocity == linearyVelocity)&&(identical(other.angularVelocity, angularVelocity) || other.angularVelocity == angularVelocity)&&const DeepCollectionEquality().equals(other.geometries, _geometries));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_geometries));
+    return Object.hash(runtimeType,position,angle,linearyVelocity,angularVelocity,const DeepCollectionEquality().hash(_geometries));
 }
 
 @override
 String toString() {
-    return 'DebugBody(geometries: $geometries)';
+    return 'DebugBody(position: $position, angle: $angle, linearyVelocity: $linearyVelocity, angularVelocity: $angularVelocity, geometries: $geometries)';
 }
 
 
@@ -540,7 +548,7 @@ abstract mixin class _$DebugBodyCopyWith<$Res> implements $DebugBodyCopyWith<$Re
   factory _$DebugBodyCopyWith(_DebugBody value, $Res Function(_DebugBody) _then) = __$DebugBodyCopyWithImpl;
 @override @useResult
 $Res call({
- List<DebugGeometry> geometries
+@Vector2Converter() Vector2 position, double angle,@Vector2Converter() Vector2 linearyVelocity,@Vector2Converter() double angularVelocity, List<DebugGeometry> geometries
 });
 
 
@@ -557,9 +565,13 @@ class __$DebugBodyCopyWithImpl<$Res>
 
 /// Create a copy of DebugBody
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? geometries = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? position = null,Object? angle = null,Object? linearyVelocity = null,Object? angularVelocity = null,Object? geometries = null,}) {
   return _then(_DebugBody(
-geometries: null == geometries ? _self._geometries : geometries // ignore: cast_nullable_to_non_nullable
+position: null == position ? _self.position : position // ignore: cast_nullable_to_non_nullable
+as Vector2,angle: null == angle ? _self.angle : angle // ignore: cast_nullable_to_non_nullable
+as double,linearyVelocity: null == linearyVelocity ? _self.linearyVelocity : linearyVelocity // ignore: cast_nullable_to_non_nullable
+as Vector2,angularVelocity: null == angularVelocity ? _self.angularVelocity : angularVelocity // ignore: cast_nullable_to_non_nullable
+as double,geometries: null == geometries ? _self._geometries : geometries // ignore: cast_nullable_to_non_nullable
 as List<DebugGeometry>,
   ));
 }

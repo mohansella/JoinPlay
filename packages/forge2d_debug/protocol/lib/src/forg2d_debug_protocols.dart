@@ -18,8 +18,13 @@ abstract class DebugWorld with _$DebugWorld {
 
 @freezed
 abstract class DebugBody with _$DebugBody {
-  const factory DebugBody({required List<DebugGeometry> geometries}) =
-      _DebugBody;
+  const factory DebugBody({
+    @Vector2Converter() required Vector2 position,
+    required double angle,
+    @Vector2Converter() required Vector2 linearyVelocity,
+    @Vector2Converter() required double angularVelocity,
+    required List<DebugGeometry> geometries,
+  }) = _DebugBody;
 
   factory DebugBody.fromJson(Map<String, Object?> json) =>
       _$DebugBodyFromJson(json);

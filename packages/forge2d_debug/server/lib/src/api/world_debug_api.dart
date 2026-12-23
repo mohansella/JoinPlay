@@ -25,7 +25,13 @@ class WorldDebugApi {
 
     final debugBodies = bodyVsShapes.keys.map((body) {
       final geometries = bodyVsShapes[body]!.map((s) => _mapShape(s)).toList();
-      return DebugBody(geometries: geometries);
+      return DebugBody(
+        position: body.position,
+        geometries: geometries,
+        angle: body.angle,
+        linearyVelocity: body.linearVelocity,
+        angularVelocity: body.angularVelocity,
+      );
     }).toList();
 
     return DebugWorld(id: id, bodies: debugBodies);

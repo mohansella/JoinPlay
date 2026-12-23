@@ -17,13 +17,26 @@ Map<String, dynamic> _$DebugWorldToJson(_DebugWorld instance) =>
     <String, dynamic>{'id': instance.id, 'bodies': instance.bodies};
 
 _DebugBody _$DebugBodyFromJson(Map<String, dynamic> json) => _DebugBody(
+  position: const Vector2Converter().fromJson(json['position'] as List<double>),
+  angle: (json['angle'] as num).toDouble(),
+  linearyVelocity: const Vector2Converter().fromJson(
+    json['linearyVelocity'] as List<double>,
+  ),
+  angularVelocity: (json['angularVelocity'] as num).toDouble(),
   geometries: (json['geometries'] as List<dynamic>)
       .map((e) => DebugGeometry.fromJson(e as Map<String, dynamic>))
       .toList(),
 );
 
-Map<String, dynamic> _$DebugBodyToJson(_DebugBody instance) =>
-    <String, dynamic>{'geometries': instance.geometries};
+Map<String, dynamic> _$DebugBodyToJson(
+  _DebugBody instance,
+) => <String, dynamic>{
+  'position': const Vector2Converter().toJson(instance.position),
+  'angle': instance.angle,
+  'linearyVelocity': const Vector2Converter().toJson(instance.linearyVelocity),
+  'angularVelocity': instance.angularVelocity,
+  'geometries': instance.geometries,
+};
 
 _DebugWorldShapeCapsule _$DebugWorldShapeCapsuleFromJson(
   Map<String, dynamic> json,

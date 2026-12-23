@@ -59,7 +59,7 @@ class WorldDebugServer {
     }
     response.statusCode = HttpStatus.ok;
     response.headers.contentType = .json;
-    response.write(debugWorld.toJson());
+    response.write(jsonEncode(debugWorld.toJson()));
   }
 
   static void _handleWorlds(HttpRequest request) {
