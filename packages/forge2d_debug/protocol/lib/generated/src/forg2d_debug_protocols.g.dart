@@ -17,13 +17,13 @@ Map<String, dynamic> _$DebugWorldToJson(_DebugWorld instance) =>
     <String, dynamic>{'id': instance.id, 'bodies': instance.bodies};
 
 _DebugBody _$DebugBodyFromJson(Map<String, dynamic> json) => _DebugBody(
-  shapes: (json['shapes'] as List<dynamic>)
+  geometries: (json['geometries'] as List<dynamic>)
       .map((e) => DebugGeometry.fromJson(e as Map<String, dynamic>))
       .toList(),
 );
 
 Map<String, dynamic> _$DebugBodyToJson(_DebugBody instance) =>
-    <String, dynamic>{'shapes': instance.shapes};
+    <String, dynamic>{'geometries': instance.geometries};
 
 _DebugWorldShapeCapsule _$DebugWorldShapeCapsuleFromJson(
   Map<String, dynamic> json,

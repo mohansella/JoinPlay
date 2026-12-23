@@ -295,7 +295,7 @@ as List<DebugBody>,
 /// @nodoc
 mixin _$DebugBody {
 
- List<DebugGeometry> get shapes;
+ List<DebugGeometry> get geometries;
 /// Create a copy of DebugBody
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -309,20 +309,20 @@ $DebugBodyCopyWith<DebugBody> get copyWith => _$DebugBodyCopyWithImpl<DebugBody>
 @override
 bool operator ==(Object other) {
   final _this = this as DebugBody;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DebugBody&&const DeepCollectionEquality().equals(other.shapes, _this.shapes));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DebugBody&&const DeepCollectionEquality().equals(other.geometries, _this.geometries));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as DebugBody;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.shapes));
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.geometries));
 }
 
 @override
 String toString() {
   final _this = this as DebugBody;
-  return 'DebugBody(shapes: ${_this.shapes})';
+  return 'DebugBody(geometries: ${_this.geometries})';
 }
 
 
@@ -333,7 +333,7 @@ abstract mixin class $DebugBodyCopyWith<$Res>  {
   factory $DebugBodyCopyWith(DebugBody value, $Res Function(DebugBody) _then) = _$DebugBodyCopyWithImpl;
 @useResult
 $Res call({
- List<DebugGeometry> shapes
+ List<DebugGeometry> geometries
 });
 
 
@@ -350,9 +350,9 @@ class _$DebugBodyCopyWithImpl<$Res>
 
 /// Create a copy of DebugBody
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? shapes = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? geometries = null,}) {
   return _then(DebugBody(
-shapes: null == shapes ? _self.shapes : shapes // ignore: cast_nullable_to_non_nullable
+geometries: null == geometries ? _self.geometries : geometries // ignore: cast_nullable_to_non_nullable
 as List<DebugGeometry>,
   ));
 }
@@ -438,10 +438,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<DebugGeometry> shapes)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<DebugGeometry> geometries)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _DebugBody() when $default != null:
-return $default(_that.shapes);case _:
+return $default(_that.geometries);case _:
   return orElse();
 
 }
@@ -459,10 +459,10 @@ return $default(_that.shapes);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<DebugGeometry> shapes)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<DebugGeometry> geometries)  $default,) {final _that = this;
 switch (_that) {
 case _DebugBody():
-return $default(_that.shapes);case _:
+return $default(_that.geometries);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -479,10 +479,10 @@ return $default(_that.shapes);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<DebugGeometry> shapes)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<DebugGeometry> geometries)?  $default,) {final _that = this;
 switch (_that) {
 case _DebugBody() when $default != null:
-return $default(_that.shapes);case _:
+return $default(_that.geometries);case _:
   return null;
 
 }
@@ -494,14 +494,14 @@ return $default(_that.shapes);case _:
 @JsonSerializable()
 
 class _DebugBody implements DebugBody {
-  const _DebugBody({required  List<DebugGeometry> shapes}): _shapes = shapes;
+  const _DebugBody({required  List<DebugGeometry> geometries}): _geometries = geometries;
   factory _DebugBody.fromJson(Map<String, dynamic> json) => _$DebugBodyFromJson(json);
 
- final  List<DebugGeometry> _shapes;
-@override List<DebugGeometry> get shapes {
-  if (_shapes is EqualUnmodifiableListView) return _shapes;
+ final  List<DebugGeometry> _geometries;
+@override List<DebugGeometry> get geometries {
+  if (_geometries is EqualUnmodifiableListView) return _geometries;
   // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_shapes);
+  return EqualUnmodifiableListView(_geometries);
 }
 
 
@@ -518,18 +518,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DebugBody&&const DeepCollectionEquality().equals(other.shapes, _shapes));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DebugBody&&const DeepCollectionEquality().equals(other.geometries, _geometries));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_shapes));
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_geometries));
 }
 
 @override
 String toString() {
-    return 'DebugBody(shapes: $shapes)';
+    return 'DebugBody(geometries: $geometries)';
 }
 
 
@@ -540,7 +540,7 @@ abstract mixin class _$DebugBodyCopyWith<$Res> implements $DebugBodyCopyWith<$Re
   factory _$DebugBodyCopyWith(_DebugBody value, $Res Function(_DebugBody) _then) = __$DebugBodyCopyWithImpl;
 @override @useResult
 $Res call({
- List<DebugGeometry> shapes
+ List<DebugGeometry> geometries
 });
 
 
@@ -557,9 +557,9 @@ class __$DebugBodyCopyWithImpl<$Res>
 
 /// Create a copy of DebugBody
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? shapes = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? geometries = null,}) {
   return _then(_DebugBody(
-shapes: null == shapes ? _self._shapes : shapes // ignore: cast_nullable_to_non_nullable
+geometries: null == geometries ? _self._geometries : geometries // ignore: cast_nullable_to_non_nullable
 as List<DebugGeometry>,
   ));
 }

@@ -1,14 +1,14 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:forge2d/forge2d.dart';
+import 'package:forge2d_debug_server/src/api/world_debug_api.dart';
 import 'package:forge2d_debug_server/src/world/demo/demo_world.dart';
-import 'package:forge2d_debug_server/src/world/world_debug_registry.dart';
 
 class WorldDebugServer {
   static bool _initialized = false;
   static void serve() {
     if (!_initialized) {
+      _startDemoWorlds();
       _startServer();
       _initialized = true;
     }
@@ -52,29 +52,24 @@ class WorldDebugServer {
       response.statusCode = HttpStatus.badRequest;
       return;
     }
-    if (worldId == DemoWorld.worldId) {
-      DemoWorld.createDemoWorld();
-    }
-    final world = WorldDebugRegistry.instance.get(worldId);
-    if (world == null) {
+    final debugWorld = WorldDebugApi.getWorld(worldId);
+    if (debugWorld == null) {
       response.statusCode = HttpStatus.notFound;
       return;
     }
-
-    final aabb = Aabb(Vector2.all(-1000), Vector2.all(1000));
-    final objects = world.overlapAabb(aabb);
-    response.write(jsonEncode(objects.map((obj) => _encode(obj)).toList()));
     response.statusCode = HttpStatus.ok;
+    response.headers.contentType = .json;
+    response.write(debugWorld.toJson());
   }
 
   static void _handleWorlds(HttpRequest request) {
     request.response
       ..statusCode = HttpStatus.ok
       ..headers.contentType = .json
-      ..write(jsonEncode(WorldDebugRegistry.instance.worlds.keys.toList()));
+      ..write(jsonEncode(WorldDebugApi.getWorldIds()));
   }
 
-  static String _encode(Shape shape) {
-    return shape.toString();
+  static void _startDemoWorlds() {
+    DemoWorld.createDemoWorld();
   }
 }

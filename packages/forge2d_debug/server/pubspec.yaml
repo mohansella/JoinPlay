@@ -9,6 +9,8 @@ resolution: workspace
 
 dependencies:
   forge2d: ^0.15.3
+  forge2d_debug_protocol:
+    path: ../protocol
 
 dev_dependencies:
   lints: ^6.0.0
