@@ -8,9 +8,11 @@ environment:
 resolution: workspace
 
 dependencies:
-  forge2d: ^0.15.3
   forge2d_debug_protocol:
     path: ../protocol
+  forge2d: ^0.15.3
+  shelf: ^1.4.3
+  shelf_static: ^1.2.1
 
 dev_dependencies:
   lints: ^6.0.0
