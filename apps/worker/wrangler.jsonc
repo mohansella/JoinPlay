@@ -9,7 +9,6 @@
 	"compatibility_date": "2026-12-10",
 	"assets" : {
 		"directory": "../flutter/build/web",
-		"binding": "ASSETS"
 	},
 	"previews": {},
 	/**
