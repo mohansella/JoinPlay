@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:forge2d/forge2d.dart';
 import 'package:forge2d_debug_server/src/world/world_debug_registry.dart';
 
-class DemoWorld {
+class DemoBouncingBallWorld {
   static String worldId = 'demo';
 
   static void createDemoWorld() {

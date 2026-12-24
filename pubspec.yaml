@@ -6,4 +6,5 @@ workspace:
   - apps/flutter
   - apps/server
   - packages/forge2d_debug/protocol
+  - packages/forge2d_debug/client
   - packages/forge2d_debug/server

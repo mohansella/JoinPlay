@@ -2,21 +2,29 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:forge2d_debug_server/src/api/world_debug_api.dart';
-import 'package:forge2d_debug_server/src/world/demo/demo_world.dart';
+import 'package:forge2d_debug_server/src/world/demo/demo_bouncing_ball_world.dart';
 
 class WorldDebugServer {
+  static const debugPort = 13011;
   static bool _initialized = false;
-  static void serve() {
+  static void serve({required String webRootDirectory}) {
     if (!_initialized) {
-      _startDemoWorlds();
-      _startServer();
       _initialized = true;
+      _startDemoWorlds();
+      _startServer(webRootDirectory: webRootDirectory);
     }
   }
 
-  static void _startServer() async {
-    final socket = await ServerSocket.bind(InternetAddress.loopbackIPv4, 13011);
+  static void _startServer({
+    required String webRootDirectory,
+    int debugPort = WorldDebugServer.debugPort,
+  }) async {
+    final socket = await ServerSocket.bind(
+      InternetAddress.loopbackIPv4,
+      debugPort,
+    );
     final server = HttpServer.listenOn(socket);
+    print(File(webRootDirectory).absolute.path);
     await for (final request in server) {
       try {
         switch (request.uri.path) {
@@ -70,6 +78,6 @@ class WorldDebugServer {
   }
 
   static void _startDemoWorlds() {
-    DemoWorld.createDemoWorld();
+    DemoBouncingBallWorld.createDemoWorld();
   }
 }
